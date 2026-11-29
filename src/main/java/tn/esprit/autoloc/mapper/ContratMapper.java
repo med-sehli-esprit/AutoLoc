@@ -3,7 +3,7 @@ package tn.esprit.autoloc.mapper;
 import org.springframework.stereotype.Component;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.dto.request.ContratRequestDTO;
-import tn.esprit.autoloc.dto.response.ContratResponseDTO;
+import tn.esprit.autoloc.dto.response.ContratDTO;
 
 @Component
 public class ContratMapper {
@@ -15,9 +15,9 @@ public class ContratMapper {
         return contrat;
     }
 
-    public ContratResponseDTO toResponse(Contrat contrat) {
+    public ContratDTO toResponse(Contrat contrat) {
         Long reservationId = contrat.getReservation() == null ? null : contrat.getReservation().getIdReservation();
-        return new ContratResponseDTO(contrat.getIdContrat(), contrat.getDateSignature(),
+        return new ContratDTO(contrat.getIdContrat(), contrat.getDateSignature(),
                 contrat.getMontantTotal(), contrat.isValide(), reservationId);
     }
 }

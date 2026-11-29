@@ -3,7 +3,7 @@ package tn.esprit.autoloc.mapper;
 import org.springframework.stereotype.Component;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.request.VehiculeRequestDTO;
-import tn.esprit.autoloc.dto.response.VehiculeResponseDTO;
+import tn.esprit.autoloc.dto.response.VehiculeDTO;
 
 @Component
 public class VehiculeMapper {
@@ -18,9 +18,9 @@ public class VehiculeMapper {
         return vehicule;
     }
 
-    public VehiculeResponseDTO toResponse(Vehicule vehicule) {
+    public VehiculeDTO toResponse(Vehicule vehicule) {
         Long agenceId = vehicule.getAgence() == null ? null : vehicule.getAgence().getIdAgence();
-        return new VehiculeResponseDTO(vehicule.getIdVehicule(), vehicule.getImmatriculation(),
+        return new VehiculeDTO(vehicule.getIdVehicule(), vehicule.getImmatriculation(),
                 vehicule.getMarque(), vehicule.getModele(), vehicule.getCategorie(),
                 vehicule.getTarifJournalier(), vehicule.getStatut(), agenceId);
     }

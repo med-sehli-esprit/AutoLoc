@@ -19,6 +19,46 @@
                          "key":  "clientId",
                          "type":  "string",
                          "value":  ""
+                     },
+                     {
+                         "key":  "clientPrenom",
+                         "type":  "string",
+                         "value":  "Amine"
+                     },
+                     {
+                         "key":  "dateFin",
+                         "type":  "string",
+                         "value":  "2026-12-03"
+                     },
+                     {
+                         "key":  "immatriculation",
+                         "type":  "string",
+                         "value":  "TN-1234"
+                     },
+                     {
+                         "key":  "dateDebut",
+                         "type":  "string",
+                         "value":  "2026-12-01"
+                     },
+                     {
+                         "key":  "clientNom",
+                         "type":  "string",
+                         "value":  "Ben Ali"
+                     },
+                     {
+                         "key":  "reservationId",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "equipementId",
+                         "type":  "string",
+                         "value":  "1"
+                     },
+                     {
+                         "key":  "dateSignature",
+                         "type":  "string",
+                         "value":  "2026-11-29"
                      }
                  ],
     "info":  {
@@ -31,16 +71,6 @@
                      "name":  "Agence",
                      "item":  [
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/agences",
-                                                  "path":  [
-                                                               "api",
-                                                               "agences"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "method":  "POST",
                                                       "body":  {
@@ -57,7 +87,17 @@
                                                                          "key":  "Content-Type",
                                                                          "value":  "application/json"
                                                                      }
-                                                                 ]
+                                                                 ],
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/agences",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "agences"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Create Agence",
                                       "event":  [
@@ -65,7 +105,7 @@
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
-                                                                                    "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027agenceId\u0027, pm.response.json().idAgence); }",
+                                                                                    "if (pm.response.code === 201) { pm.collectionVariables.set(\u0027agenceId\u0027, pm.response.json().idAgence); }",
                                                                                     "pm.execution.setNextRequest(\u0027Create Vehicule\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
@@ -75,21 +115,21 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/agences",
-                                                  "path":  [
-                                                               "api",
-                                                               "agences"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "GET"
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/agences",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "agences"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "List Agences",
                                       "event":  [
@@ -106,22 +146,22 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "agences",
-                                                               "{{agenceId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "GET"
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "agences",
+                                                                               "{{agenceId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Get Agence",
                                       "event":  [
@@ -138,17 +178,6 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "agences",
-                                                               "{{agenceId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "method":  "PUT",
                                                       "body":  {
@@ -165,7 +194,18 @@
                                                                          "key":  "Content-Type",
                                                                          "value":  "application/json"
                                                                      }
-                                                                 ]
+                                                                 ],
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "agences",
+                                                                               "{{agenceId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Update Agence",
                                       "event":  [
@@ -182,22 +222,22 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "agences",
-                                                               "{{agenceId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "DELETE"
+                                                      "method":  "DELETE",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "agences",
+                                                                               "{{agenceId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Delete Agence",
                                       "event":  [
@@ -263,16 +303,6 @@
                      "name":  "Vehicule",
                      "item":  [
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/vehicules",
-                                                  "path":  [
-                                                               "api",
-                                                               "vehicules"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "method":  "POST",
                                                       "body":  {
@@ -289,7 +319,17 @@
                                                                          "key":  "Content-Type",
                                                                          "value":  "application/json"
                                                                      }
-                                                                 ]
+                                                                 ],
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/vehicules",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "vehicules"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Create Vehicule",
                                       "event":  [
@@ -297,7 +337,7 @@
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
-                                                                                    "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027vehiculeId\u0027, pm.response.json().idVehicule); }",
+                                                                                    "if (pm.response.code === 201) { pm.collectionVariables.set(\u0027vehiculeId\u0027, pm.response.json().idVehicule); }",
                                                                                     "pm.execution.setNextRequest(\u0027Create Client\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
@@ -307,21 +347,21 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/vehicules",
-                                                  "path":  [
-                                                               "api",
-                                                               "vehicules"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "GET"
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/vehicules",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "vehicules"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "List Vehicules",
                                       "event":  [
@@ -338,22 +378,22 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "vehicules",
-                                                               "{{vehiculeId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "GET"
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "vehicules",
+                                                                               "{{vehiculeId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Get Vehicule",
                                       "event":  [
@@ -370,17 +410,6 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "vehicules",
-                                                               "{{vehiculeId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "method":  "PUT",
                                                       "body":  {
@@ -397,7 +426,18 @@
                                                                          "key":  "Content-Type",
                                                                          "value":  "application/json"
                                                                      }
-                                                                 ]
+                                                                 ],
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "vehicules",
+                                                                               "{{vehiculeId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Update Vehicule",
                                       "event":  [
@@ -414,22 +454,22 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "vehicules",
-                                                               "{{vehiculeId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "DELETE"
+                                                      "method":  "DELETE",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "vehicules",
+                                                                               "{{vehiculeId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Delete Vehicule",
                                       "event":  [
@@ -488,6 +528,54 @@
                                                         "listen":  "test"
                                                     }
                                                 ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}/equipements/{{equipementId}}"
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "Affecter Equipement au Vehicule",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Creer Maintenance\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/vehicules/maintenance?description=Revision%20planifiee\u0026immatriculation={{immatriculation}}"
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "Creer Maintenance",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Affecter Contrat a Reservation\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
                                   }
                               ]
                  },
@@ -495,16 +583,6 @@
                      "name":  "Client",
                      "item":  [
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/clients",
-                                                  "path":  [
-                                                               "api",
-                                                               "clients"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "method":  "POST",
                                                       "body":  {
@@ -521,7 +599,17 @@
                                                                          "key":  "Content-Type",
                                                                          "value":  "application/json"
                                                                      }
-                                                                 ]
+                                                                 ],
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/clients",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "clients"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Create Client",
                                       "event":  [
@@ -529,7 +617,7 @@
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
-                                                                                    "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027clientId\u0027, pm.response.json().idClient); }",
+                                                                                    "if (pm.response.code === 201) { pm.collectionVariables.set(\u0027clientId\u0027, pm.response.json().idClient); }",
                                                                                     "pm.execution.setNextRequest(\u0027List Agences\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
@@ -539,21 +627,21 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/clients",
-                                                  "path":  [
-                                                               "api",
-                                                               "clients"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "GET"
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/clients",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "clients"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "List Clients",
                                       "event":  [
@@ -570,22 +658,22 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "clients",
-                                                               "{{clientId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "GET"
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "clients",
+                                                                               "{{clientId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Get Client",
                                       "event":  [
@@ -602,17 +690,6 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "clients",
-                                                               "{{clientId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "method":  "PUT",
                                                       "body":  {
@@ -629,7 +706,18 @@
                                                                          "key":  "Content-Type",
                                                                          "value":  "application/json"
                                                                      }
-                                                                 ]
+                                                                 ],
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "clients",
+                                                                               "{{clientId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Update Client",
                                       "event":  [
@@ -646,22 +734,22 @@
                                                 ]
                                   },
                                   {
-                                      "url":  {
-                                                  "host":  [
-                                                               "{{baseUrl}}"
-                                                           ],
-                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
-                                                  "path":  [
-                                                               "api",
-                                                               "clients",
-                                                               "{{clientId}}"
-                                                           ]
-                                              },
                                       "request":  {
                                                       "header":  [
 
                                                                  ],
-                                                      "method":  "DELETE"
+                                                      "method":  "DELETE",
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "clients",
+                                                                               "{{clientId}}"
+                                                                           ]
+                                                              }
                                                   },
                                       "name":  "Delete Client",
                                       "event":  [
@@ -712,7 +800,102 @@
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 400\u0027, function () { pm.response.to.have.status(400); });",
-                                                                                    "pm.test(\u0027fieldErrors prÃƒÂ©sents\u0027, function () { const errors = pm.response.json().fieldErrors; pm.expect(errors).to.be.an(\u0027object\u0027); pm.expect(Object.keys(errors).length).to.be.greaterThan(0); });"
+                                                                                    "pm.test(\u0027fieldErrors prÃƒÂ©sents\u0027, function () { const errors = pm.response.json().fieldErrors; pm.expect(errors).to.be.an(\u0027object\u0027); pm.expect(Object.keys(errors).length).to.be.greaterThan(0); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Create Reservation with Contract\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Reservation",
+                     "item":  [
+                                  {
+                                      "request":  {
+                                                      "body":  {
+                                                                   "raw":  "{\"idClient\":{{clientId}},\"idVehicule\":{{vehiculeId}},\"dateDebut\":\"{{dateDebut}}\",\"dateFin\":\"{{dateFin}}\",\"dateSignature\":\"{{dateSignature}}\"}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/reservations/avec-contrat"
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Create Reservation with Contract",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
+                                                                                    "if (pm.response.code === 201) { pm.collectionVariables.set(\u0027reservationId\u0027, pm.response.json().idReservation); }",
+                                                                                    "pm.execution.setNextRequest(\u0027Affecter Reservation au Client\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/reservations/{{reservationId}}/client?nom={{clientNom}}\u0026prenom={{clientPrenom}}"
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "Affecter Reservation au Client",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Affecter Equipement au Vehicule\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Contrat",
+                     "item":  [
+                                  {
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/contrats/affecter?dateSignature={{dateSignature}}\u0026dateDebut={{dateDebut}}\u0026dateFin={{dateFin}}"
+                                                              },
+                                                      "header":  [
+
+                                                                 ]
+                                                  },
+                                      "name":  "Affecter Contrat a Reservation",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027HTTP 409 (contrat deja present)\u0027, function () { pm.response.to.have.status(409); });"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
