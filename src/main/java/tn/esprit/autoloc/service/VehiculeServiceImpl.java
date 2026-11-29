@@ -3,10 +3,14 @@ package tn.esprit.autoloc.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.request.VehiculeRequestDTO;
+import tn.esprit.autoloc.dto.response.VehiculeResponseDTO;
 import tn.esprit.autoloc.exception.DuplicateResourceException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.VehiculeMapper;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
@@ -19,81 +23,77 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     private final IVehiculeRepository vehiculeRepository;
     private final IAgenceRepository agenceRepository;
+    private final VehiculeMapper vehiculeMapper;
 
     @Override
     @Transactional
-    public Vehicule create(Vehicule vehicule) {
-        if (vehiculeRepository.existsByImmatriculation(vehicule.getImmatriculation())) {
+    public VehiculeResponseDTO create(VehiculeRequestDTO request) {
+        if (vehiculeRepository.existsByImmatriculation(request.immatriculation())) {
             throw new DuplicateResourceException(
-                    "Immatriculation deja utilisee : " + vehicule.getImmatriculation());
+                    "Immatriculation déjà utilisée : " + request.immatriculation());
         }
-        vehicule.setIdVehicule(null);
-        if (vehicule.getAgence() != null) {
-            Long idAgence = vehicule.getAgence().getIdAgence();
-            if (idAgence == null) {
-                throw new ResourceNotFoundException("Agence introuvable : id manquant");
-            }
-            vehicule.setAgence(agenceRepository.findById(idAgence)
-                    .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable : id=" + idAgence)));
-        }
+        Vehicule vehicule = vehiculeMapper.toEntity(request);
+        vehicule.setAgence(findAgence(request.agenceId()));
         if (vehicule.getStatut() == null) {
             vehicule.setStatut(StatutVehicule.DISPONIBLE);
         }
-        return vehiculeRepository.save(vehicule);
+        return vehiculeMapper.toResponse(vehiculeRepository.save(vehicule));
     }
 
     @Override
     @Transactional
-    public Vehicule update(Long id, Vehicule data) {
-        Vehicule existing = findById(id);
+    public VehiculeResponseDTO update(Long id, VehiculeRequestDTO request) {
+        Vehicule existing = findEntityById(id);
         boolean immatriculationChangee =
-                !existing.getImmatriculation().equals(data.getImmatriculation());
+                !existing.getImmatriculation().equals(request.immatriculation());
         if (immatriculationChangee
-                && vehiculeRepository.existsByImmatriculation(data.getImmatriculation())) {
+                && vehiculeRepository.existsByImmatriculation(request.immatriculation())) {
             throw new DuplicateResourceException(
-                    "Immatriculation deja utilisee : " + data.getImmatriculation());
+                    "Immatriculation déjà utilisée : " + request.immatriculation());
         }
-        existing.setImmatriculation(data.getImmatriculation());
-        existing.setMarque(data.getMarque());
-        existing.setModele(data.getModele());
-        existing.setCategorie(data.getCategorie());
-        existing.setTarifJournalier(data.getTarifJournalier());
-        existing.setStatut(data.getStatut());
-        if (data.getAgence() != null) {
-            Long idAgence = data.getAgence().getIdAgence();
-            if (idAgence == null) {
-                throw new ResourceNotFoundException("Agence introuvable : id manquant");
-            }
-            existing.setAgence(agenceRepository.findById(idAgence)
-                    .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable : id=" + idAgence)));
-        }
-        return vehiculeRepository.save(existing);
+        existing.setImmatriculation(request.immatriculation());
+        existing.setMarque(request.marque());
+        existing.setModele(request.modele());
+        existing.setCategorie(request.categorie());
+        existing.setTarifJournalier(request.tarifJournalier());
+        existing.setStatut(request.statut());
+        existing.setAgence(findAgence(request.agenceId()));
+        return vehiculeMapper.toResponse(vehiculeRepository.save(existing));
     }
 
     @Override
     @Transactional
     public void delete(Long id) {
-        vehiculeRepository.delete(findById(id));
+        vehiculeRepository.delete(findEntityById(id));
     }
 
     @Override
-    public Vehicule findById(Long id) {
+    public VehiculeResponseDTO findById(Long id) {
+        return vehiculeMapper.toResponse(findEntityById(id));
+    }
+
+    @Override
+    public List<VehiculeResponseDTO> findAll() {
+        return vehiculeRepository.findAll().stream().map(vehiculeMapper::toResponse).toList();
+    }
+
+    @Override
+    public List<VehiculeResponseDTO> findByStatut(StatutVehicule statut) {
+        return vehiculeRepository.findByStatut(statut).stream().map(vehiculeMapper::toResponse).toList();
+    }
+
+    @Override
+    public List<VehiculeResponseDTO> findByAgence(Long idAgence) {
+        return vehiculeRepository.findByAgence_IdAgence(idAgence).stream().map(vehiculeMapper::toResponse).toList();
+    }
+
+    private Vehicule findEntityById(Long id) {
         return vehiculeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Vehicule introuvable : id=" + id));
     }
 
-    @Override
-    public List<Vehicule> findAll() {
-        return vehiculeRepository.findAll();
-    }
-
-    @Override
-    public List<Vehicule> findByStatut(StatutVehicule statut) {
-        return vehiculeRepository.findByStatut(statut);
-    }
-
-    @Override
-    public List<Vehicule> findByAgence(Long idAgence) {
-        return vehiculeRepository.findByAgence_IdAgence(idAgence);
+    private Agence findAgence(Long agenceId) {
+        return agenceRepository.findById(agenceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable : id=" + agenceId));
     }
 }

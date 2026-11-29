@@ -4,8 +4,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.request.ClientRequestDTO;
+import tn.esprit.autoloc.dto.response.ClientResponseDTO;
 import tn.esprit.autoloc.exception.DuplicateResourceException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.IClientRepository;
 
 import java.time.LocalDate;
@@ -17,65 +20,71 @@ import java.util.List;
 public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
     @Transactional
-    public Client create(Client client) {
-        if (clientRepository.existsByEmail(client.getEmail())) {
-            throw new DuplicateResourceException("Email deja utilise : " + client.getEmail());
-        }
-        if (clientRepository.existsByNumPermis(client.getNumPermis())) {
-            throw new DuplicateResourceException(
-                    "Numero de permis deja utilise : " + client.getNumPermis());
-        }
-        client.setIdClient(null);
+    public ClientResponseDTO create(ClientRequestDTO request) {
+        verifyUniqueFields(request, null);
+        Client client = clientMapper.toEntity(request);
         if (client.getDateInscription() == null) {
             client.setDateInscription(LocalDate.now());
         }
-        return clientRepository.save(client);
+        return clientMapper.toResponse(clientRepository.save(client));
     }
 
     @Override
     @Transactional
-    public Client update(Long id, Client data) {
-        Client existing = findById(id);
-        if (!existing.getEmail().equals(data.getEmail())
-                && clientRepository.existsByEmail(data.getEmail())) {
-            throw new DuplicateResourceException("Email deja utilise : " + data.getEmail());
+    public ClientResponseDTO update(Long id, ClientRequestDTO request) {
+        Client existing = findEntityById(id);
+        verifyUniqueFields(request, existing);
+        existing.setNom(request.nom());
+        existing.setPrenom(request.prenom());
+        existing.setEmail(request.email());
+        existing.setTelephone(request.telephone());
+        existing.setNumPermis(request.numPermis());
+        if (request.dateInscription() != null) {
+            existing.setDateInscription(request.dateInscription());
         }
-        if (!existing.getNumPermis().equals(data.getNumPermis())
-                && clientRepository.existsByNumPermis(data.getNumPermis())) {
-            throw new DuplicateResourceException(
-                    "Numero de permis deja utilise : " + data.getNumPermis());
-        }
-        existing.setNom(data.getNom());
-        existing.setPrenom(data.getPrenom());
-        existing.setEmail(data.getEmail());
-        existing.setTelephone(data.getTelephone());
-        existing.setNumPermis(data.getNumPermis());
-        return clientRepository.save(existing);
+        return clientMapper.toResponse(clientRepository.save(existing));
     }
 
     @Override
     @Transactional
     public void delete(Long id) {
-        clientRepository.delete(findById(id));
+        clientRepository.delete(findEntityById(id));
     }
 
     @Override
-    public Client findById(Long id) {
+    public ClientResponseDTO findById(Long id) {
+        return clientMapper.toResponse(findEntityById(id));
+    }
+
+    @Override
+    public ClientResponseDTO findByEmail(String email) {
+        Client client = clientRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("Client introuvable : email=" + email));
+        return clientMapper.toResponse(client);
+    }
+
+    @Override
+    public List<ClientResponseDTO> findAll() {
+        return clientRepository.findAll().stream().map(clientMapper::toResponse).toList();
+    }
+
+    private Client findEntityById(Long id) {
         return clientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Client introuvable : id=" + id));
     }
 
-    @Override
-    public Client findByEmail(String email) {
-        return clientRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("Client introuvable : email=" + email));
-    }
-
-    @Override
-    public List<Client> findAll() {
-        return clientRepository.findAll();
+    private void verifyUniqueFields(ClientRequestDTO request, Client existing) {
+        if ((existing == null || !existing.getEmail().equals(request.email()))
+                && clientRepository.existsByEmail(request.email())) {
+            throw new DuplicateResourceException("Email déjà utilisé : " + request.email());
+        }
+        if ((existing == null || !existing.getNumPermis().equals(request.numPermis()))
+                && clientRepository.existsByNumPermis(request.numPermis())) {
+            throw new DuplicateResourceException("Numéro de permis déjà utilisé : " + request.numPermis());
+        }
     }
 }

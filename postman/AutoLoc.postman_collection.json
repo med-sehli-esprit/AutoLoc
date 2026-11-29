@@ -59,14 +59,14 @@
                                                                      }
                                                                  ]
                                                   },
-                                      "name":  "Créer une agence",
+                                      "name":  "Create Agence",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
                                                                                     "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027agenceId\u0027, pm.response.json().idAgence); }",
-                                                                                    "pm.execution.setNextRequest(\u0027Créer un véhicule\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Create Vehicule\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -91,13 +91,13 @@
                                                                  ],
                                                       "method":  "GET"
                                                   },
-                                      "name":  "Lister les agences",
+                                      "name":  "List Agences",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Consulter une agence\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Get Agence\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -123,13 +123,13 @@
                                                                  ],
                                                       "method":  "GET"
                                                   },
-                                      "name":  "Consulter une agence",
+                                      "name":  "Get Agence",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Modifier une agence\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Update Agence\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -152,7 +152,7 @@
                                       "request":  {
                                                       "method":  "PUT",
                                                       "body":  {
-                                                                   "raw":  "{\"nom\":\"Agence Tunis Centre modifiée\",\"ville\":\"Tunis\",\"adresse\":\"12 avenue Habib Bourguiba\",\"telephone\":\"71111223\"}",
+                                                                   "raw":  "{\"nom\":\"Agence Tunis Centre modifiÃƒÆ’Ã‚Â©e\",\"ville\":\"Tunis\",\"adresse\":\"12 avenue Habib Bourguiba\",\"telephone\":\"71111223\"}",
                                                                    "options":  {
                                                                                    "raw":  {
                                                                                                "language":  "json"
@@ -167,13 +167,13 @@
                                                                      }
                                                                  ]
                                                   },
-                                      "name":  "Modifier une agence",
+                                      "name":  "Update Agence",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Lister les véhicules\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027List Vehicules\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -199,12 +199,57 @@
                                                                  ],
                                                       "method":  "DELETE"
                                                   },
-                                      "name":  "Supprimer une agence",
+                                      "name":  "Delete Agence",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
-                                                                                    "pm.test(\u0027Code HTTP 204\u0027, function () { pm.response.to.have.status(204); });"
+                                                                                    "pm.test(\u0027Code HTTP 204\u0027, function () { pm.response.to.have.status(204); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Invalid Agence\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/agences",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "agences"
+                                                                           ]
+                                                              },
+                                                      "method":  "POST",
+                                                      "body":  {
+                                                                   "raw":  "{\"nom\":\"\",\"ville\":\"\",\"adresse\":\"\",\"telephone\":\"abc\"}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Invalid Agence",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 400\u0027, function () { pm.response.to.have.status(400); });",
+                                                                                    "pm.test(\u0027fieldErrors prÃƒÂ©sents\u0027, function () { const errors = pm.response.json().fieldErrors; pm.expect(errors).to.be.an(\u0027object\u0027); pm.expect(Object.keys(errors).length).to.be.greaterThan(0); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Invalid Vehicule\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -231,7 +276,7 @@
                                       "request":  {
                                                       "method":  "POST",
                                                       "body":  {
-                                                                   "raw":  "{\"immatriculation\":\"TN-1234\",\"marque\":\"Toyota\",\"modele\":\"Yaris\",\"categorie\":\"CITADINE\",\"tarifJournalier\":120.00,\"statut\":\"DISPONIBLE\",\"agence\":{\"idAgence\":{{agenceId}}}}",
+                                                                   "raw":  "{\"immatriculation\":\"TN-1234\",\"marque\":\"Toyota\",\"modele\":\"Yaris\",\"categorie\":\"CITADINE\",\"tarifJournalier\":120.00,\"statut\":\"DISPONIBLE\",\"agenceId\":{{agenceId}}}",
                                                                    "options":  {
                                                                                    "raw":  {
                                                                                                "language":  "json"
@@ -246,14 +291,14 @@
                                                                      }
                                                                  ]
                                                   },
-                                      "name":  "Créer un véhicule",
+                                      "name":  "Create Vehicule",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
                                                                                     "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027vehiculeId\u0027, pm.response.json().idVehicule); }",
-                                                                                    "pm.execution.setNextRequest(\u0027Créer un client\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Create Client\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -278,13 +323,13 @@
                                                                  ],
                                                       "method":  "GET"
                                                   },
-                                      "name":  "Lister les véhicules",
+                                      "name":  "List Vehicules",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Consulter un véhicule\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Get Vehicule\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -310,13 +355,13 @@
                                                                  ],
                                                       "method":  "GET"
                                                   },
-                                      "name":  "Consulter un véhicule",
+                                      "name":  "Get Vehicule",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Modifier un véhicule\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Update Vehicule\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -339,7 +384,7 @@
                                       "request":  {
                                                       "method":  "PUT",
                                                       "body":  {
-                                                                   "raw":  "{\"immatriculation\":\"TN-1234\",\"marque\":\"Toyota\",\"modele\":\"Yaris\",\"categorie\":\"CITADINE\",\"tarifJournalier\":125.00,\"statut\":\"DISPONIBLE\",\"agence\":{\"idAgence\":{{agenceId}}}}",
+                                                                   "raw":  "{\"immatriculation\":\"TN-1234\",\"marque\":\"Toyota\",\"modele\":\"Yaris\",\"categorie\":\"CITADINE\",\"tarifJournalier\":125.00,\"statut\":\"DISPONIBLE\",\"agenceId\":{{agenceId}}}",
                                                                    "options":  {
                                                                                    "raw":  {
                                                                                                "language":  "json"
@@ -354,13 +399,13 @@
                                                                      }
                                                                  ]
                                                   },
-                                      "name":  "Modifier un véhicule",
+                                      "name":  "Update Vehicule",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Lister les clients\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027List Clients\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -386,13 +431,57 @@
                                                                  ],
                                                       "method":  "DELETE"
                                                   },
-                                      "name":  "Supprimer un véhicule",
+                                      "name":  "Delete Vehicule",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 204\u0027, function () { pm.response.to.have.status(204); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Supprimer un client\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Delete Client\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/vehicules",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "vehicules"
+                                                                           ]
+                                                              },
+                                                      "method":  "POST",
+                                                      "body":  {
+                                                                   "raw":  "{\"immatriculation\":\"\",\"marque\":\"\",\"modele\":\"\",\"categorie\":null,\"tarifJournalier\":0,\"statut\":null,\"agenceId\":null}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Invalid Vehicule",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 400\u0027, function () { pm.response.to.have.status(400); });",
+                                                                                    "pm.test(\u0027fieldErrors prÃƒÂ©sents\u0027, function () { const errors = pm.response.json().fieldErrors; pm.expect(errors).to.be.an(\u0027object\u0027); pm.expect(Object.keys(errors).length).to.be.greaterThan(0); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Invalid Client\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -434,14 +523,14 @@
                                                                      }
                                                                  ]
                                                   },
-                                      "name":  "Créer un client",
+                                      "name":  "Create Client",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
                                                                                     "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027clientId\u0027, pm.response.json().idClient); }",
-                                                                                    "pm.execution.setNextRequest(\u0027Lister les agences\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027List Agences\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -466,13 +555,13 @@
                                                                  ],
                                                       "method":  "GET"
                                                   },
-                                      "name":  "Lister les clients",
+                                      "name":  "List Clients",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Consulter un client\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Get Client\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -498,13 +587,13 @@
                                                                  ],
                                                       "method":  "GET"
                                                   },
-                                      "name":  "Consulter un client",
+                                      "name":  "Get Client",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Modifier un client\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Update Client\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -542,13 +631,13 @@
                                                                      }
                                                                  ]
                                                   },
-                                      "name":  "Modifier un client",
+                                      "name":  "Update Client",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Supprimer un véhicule\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Delete Vehicule\u0027);"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },
@@ -574,13 +663,56 @@
                                                                  ],
                                                       "method":  "DELETE"
                                                   },
-                                      "name":  "Supprimer un client",
+                                      "name":  "Delete Client",
                                       "event":  [
                                                     {
                                                         "script":  {
                                                                        "exec":  [
                                                                                     "pm.test(\u0027Code HTTP 204\u0027, function () { pm.response.to.have.status(204); });",
-                                                                                    "pm.execution.setNextRequest(\u0027Supprimer une agence\u0027);"
+                                                                                    "pm.execution.setNextRequest(\u0027Delete Agence\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "request":  {
+                                                      "url":  {
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "raw":  "{{baseUrl}}/api/clients",
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "clients"
+                                                                           ]
+                                                              },
+                                                      "method":  "POST",
+                                                      "body":  {
+                                                                   "raw":  "{\"nom\":\"\",\"prenom\":\"\",\"email\":\"invalide\",\"telephone\":\"abc\",\"numPermis\":\"\",\"dateInscription\":\"2999-01-01\"}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Invalid Client",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 400\u0027, function () { pm.response.to.have.status(400); });",
+                                                                                    "pm.test(\u0027fieldErrors prÃƒÂ©sents\u0027, function () { const errors = pm.response.json().fieldErrors; pm.expect(errors).to.be.an(\u0027object\u0027); pm.expect(Object.keys(errors).length).to.be.greaterThan(0); });"
                                                                                 ],
                                                                        "type":  "text/javascript"
                                                                    },

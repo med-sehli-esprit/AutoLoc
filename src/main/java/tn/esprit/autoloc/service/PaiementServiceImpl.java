@@ -4,47 +4,68 @@ package tn.esprit.autoloc.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.domain.Paiement;
+import tn.esprit.autoloc.dto.request.PaiementRequestDTO;
+import tn.esprit.autoloc.dto.response.PaiementResponseDTO;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.PaiementMapper;
+import tn.esprit.autoloc.repository.IContratRepository;
 import tn.esprit.autoloc.repository.IPaiementRepository;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
+@Transactional(readOnly = true)
 public class PaiementServiceImpl implements IPaiementService {
 
     private final IPaiementRepository paiementRepository;
+    private final IContratRepository contratRepository;
+    private final PaiementMapper paiementMapper;
 
     @Override
-    public Paiement create(Paiement paiement) {
-        paiement.setIdPaiement(null);
-        return paiementRepository.save(paiement);
+    @Transactional
+    public PaiementResponseDTO create(PaiementRequestDTO request) {
+        Paiement paiement = paiementMapper.toEntity(request);
+        paiement.setContrat(findContrat(request.contratId()));
+        return paiementMapper.toResponse(paiementRepository.save(paiement));
     }
 
     @Override
-    public Paiement update(Long id, Paiement paiement) {
-        findById(id);
-        paiement.setIdPaiement(id);
-        return paiementRepository.save(paiement);
+    @Transactional
+    public PaiementResponseDTO update(Long id, PaiementRequestDTO request) {
+        Paiement paiement = findEntityById(id);
+        paiement.setMontant(request.montant());
+        paiement.setDatePaiement(request.datePaiement());
+        paiement.setModePaiement(request.modePaiement());
+        paiement.setContrat(findContrat(request.contratId()));
+        return paiementMapper.toResponse(paiementRepository.save(paiement));
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
-        paiementRepository.delete(findById(id));
+        paiementRepository.delete(findEntityById(id));
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public Paiement findById(Long id) {
+    public PaiementResponseDTO findById(Long id) {
+        return paiementMapper.toResponse(findEntityById(id));
+    }
+
+    @Override
+    public List<PaiementResponseDTO> findAll() {
+        return paiementRepository.findAll().stream().map(paiementMapper::toResponse).toList();
+    }
+
+    private Paiement findEntityById(Long id) {
         return paiementRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Paiement introuvable : id=" + id));
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public List<Paiement> findAll() {
-        return paiementRepository.findAll();
+    private Contrat findContrat(Long id) {
+        return contratRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Contrat introuvable : id=" + id));
     }
 }

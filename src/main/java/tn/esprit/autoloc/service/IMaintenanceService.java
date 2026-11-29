@@ -1,19 +1,20 @@
 // IMaintenanceService.java
 package tn.esprit.autoloc.service;
 
-import tn.esprit.autoloc.domain.Maintenance;
+import tn.esprit.autoloc.dto.request.MaintenanceRequestDTO;
+import tn.esprit.autoloc.dto.response.MaintenanceResponseDTO;
 
 import java.util.List;
 
 public interface IMaintenanceService {
 
-    Maintenance create(Maintenance maintenance);
+    MaintenanceResponseDTO create(MaintenanceRequestDTO maintenance);
 
-    Maintenance update(Long id, Maintenance maintenance);
+    MaintenanceResponseDTO update(Long id, MaintenanceRequestDTO maintenance);
 
     void delete(Long id);
 
-    Maintenance findById(Long id);
+    MaintenanceResponseDTO findById(Long id);
 
-    List<Maintenance> findAll();
+    List<MaintenanceResponseDTO> findAll();
 }
