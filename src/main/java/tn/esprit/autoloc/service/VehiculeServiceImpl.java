@@ -7,6 +7,7 @@ import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.DuplicateResourceException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
 import java.util.List;
@@ -17,6 +18,7 @@ import java.util.List;
 public class VehiculeServiceImpl implements IVehiculeService {
 
     private final IVehiculeRepository vehiculeRepository;
+    private final IAgenceRepository agenceRepository;
 
     @Override
     @Transactional
@@ -26,6 +28,14 @@ public class VehiculeServiceImpl implements IVehiculeService {
                     "Immatriculation deja utilisee : " + vehicule.getImmatriculation());
         }
         vehicule.setIdVehicule(null);
+        if (vehicule.getAgence() != null) {
+            Long idAgence = vehicule.getAgence().getIdAgence();
+            if (idAgence == null) {
+                throw new ResourceNotFoundException("Agence introuvable : id manquant");
+            }
+            vehicule.setAgence(agenceRepository.findById(idAgence)
+                    .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable : id=" + idAgence)));
+        }
         if (vehicule.getStatut() == null) {
             vehicule.setStatut(StatutVehicule.DISPONIBLE);
         }
@@ -49,6 +59,14 @@ public class VehiculeServiceImpl implements IVehiculeService {
         existing.setCategorie(data.getCategorie());
         existing.setTarifJournalier(data.getTarifJournalier());
         existing.setStatut(data.getStatut());
+        if (data.getAgence() != null) {
+            Long idAgence = data.getAgence().getIdAgence();
+            if (idAgence == null) {
+                throw new ResourceNotFoundException("Agence introuvable : id manquant");
+            }
+            existing.setAgence(agenceRepository.findById(idAgence)
+                    .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable : id=" + idAgence)));
+        }
         return vehiculeRepository.save(existing);
     }
 

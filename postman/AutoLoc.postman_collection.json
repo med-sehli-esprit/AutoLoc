@@ -1,0 +1,594 @@
+{
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "type":  "string",
+                         "value":  "http://localhost:8080"
+                     },
+                     {
+                         "key":  "agenceId",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "vehiculeId",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "clientId",
+                         "type":  "string",
+                         "value":  ""
+                     }
+                 ],
+    "info":  {
+                 "description":  "Tests CRUD des API AutoLoc.",
+                 "name":  "AutoLoc",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "name":  "Agence",
+                     "item":  [
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/agences",
+                                                  "path":  [
+                                                               "api",
+                                                               "agences"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "body":  {
+                                                                   "raw":  "{\"nom\":\"Agence Tunis Centre\",\"ville\":\"Tunis\",\"adresse\":\"10 avenue Habib Bourguiba\",\"telephone\":\"71111222\"}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Créer une agence",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
+                                                                                    "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027agenceId\u0027, pm.response.json().idAgence); }",
+                                                                                    "pm.execution.setNextRequest(\u0027Créer un véhicule\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/agences",
+                                                  "path":  [
+                                                               "api",
+                                                               "agences"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "GET"
+                                                  },
+                                      "name":  "Lister les agences",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Consulter une agence\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "agences",
+                                                               "{{agenceId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "GET"
+                                                  },
+                                      "name":  "Consulter une agence",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Modifier une agence\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "agences",
+                                                               "{{agenceId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "body":  {
+                                                                   "raw":  "{\"nom\":\"Agence Tunis Centre modifiée\",\"ville\":\"Tunis\",\"adresse\":\"12 avenue Habib Bourguiba\",\"telephone\":\"71111223\"}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Modifier une agence",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Lister les véhicules\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/agences/{{agenceId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "agences",
+                                                               "{{agenceId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "DELETE"
+                                                  },
+                                      "name":  "Supprimer une agence",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 204\u0027, function () { pm.response.to.have.status(204); });"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Vehicule",
+                     "item":  [
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/vehicules",
+                                                  "path":  [
+                                                               "api",
+                                                               "vehicules"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "body":  {
+                                                                   "raw":  "{\"immatriculation\":\"TN-1234\",\"marque\":\"Toyota\",\"modele\":\"Yaris\",\"categorie\":\"CITADINE\",\"tarifJournalier\":120.00,\"statut\":\"DISPONIBLE\",\"agence\":{\"idAgence\":{{agenceId}}}}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Créer un véhicule",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
+                                                                                    "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027vehiculeId\u0027, pm.response.json().idVehicule); }",
+                                                                                    "pm.execution.setNextRequest(\u0027Créer un client\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/vehicules",
+                                                  "path":  [
+                                                               "api",
+                                                               "vehicules"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "GET"
+                                                  },
+                                      "name":  "Lister les véhicules",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Consulter un véhicule\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "vehicules",
+                                                               "{{vehiculeId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "GET"
+                                                  },
+                                      "name":  "Consulter un véhicule",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Modifier un véhicule\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "vehicules",
+                                                               "{{vehiculeId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "body":  {
+                                                                   "raw":  "{\"immatriculation\":\"TN-1234\",\"marque\":\"Toyota\",\"modele\":\"Yaris\",\"categorie\":\"CITADINE\",\"tarifJournalier\":125.00,\"statut\":\"DISPONIBLE\",\"agence\":{\"idAgence\":{{agenceId}}}}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Modifier un véhicule",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Lister les clients\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/vehicules/{{vehiculeId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "vehicules",
+                                                               "{{vehiculeId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "DELETE"
+                                                  },
+                                      "name":  "Supprimer un véhicule",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 204\u0027, function () { pm.response.to.have.status(204); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Supprimer un client\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Client",
+                     "item":  [
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/clients",
+                                                  "path":  [
+                                                               "api",
+                                                               "clients"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "body":  {
+                                                                   "raw":  "{\"nom\":\"Ben Ali\",\"prenom\":\"Amine\",\"email\":\"amine.benali@example.com\",\"telephone\":\"22123456\",\"numPermis\":\"TN-P-123456\",\"dateInscription\":\"2026-11-29\"}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Créer un client",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 201\u0027, function () { pm.response.to.have.status(201); });",
+                                                                                    "if (pm.response.code -eq 201) { pm.collectionVariables.set(\u0027clientId\u0027, pm.response.json().idClient); }",
+                                                                                    "pm.execution.setNextRequest(\u0027Lister les agences\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/clients",
+                                                  "path":  [
+                                                               "api",
+                                                               "clients"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "GET"
+                                                  },
+                                      "name":  "Lister les clients",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Consulter un client\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "clients",
+                                                               "{{clientId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "GET"
+                                                  },
+                                      "name":  "Consulter un client",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Modifier un client\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "clients",
+                                                               "{{clientId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "body":  {
+                                                                   "raw":  "{\"nom\":\"Ben Ali\",\"prenom\":\"Amine\",\"email\":\"amine.benali@example.com\",\"telephone\":\"22123457\",\"numPermis\":\"TN-P-123456\"}",
+                                                                   "options":  {
+                                                                                   "raw":  {
+                                                                                               "language":  "json"
+                                                                                           }
+                                                                               },
+                                                                   "mode":  "raw"
+                                                               },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "name":  "Modifier un client",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 200\u0027, function () { pm.response.to.have.status(200); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Supprimer un véhicule\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "url":  {
+                                                  "host":  [
+                                                               "{{baseUrl}}"
+                                                           ],
+                                                  "raw":  "{{baseUrl}}/api/clients/{{clientId}}",
+                                                  "path":  [
+                                                               "api",
+                                                               "clients",
+                                                               "{{clientId}}"
+                                                           ]
+                                              },
+                                      "request":  {
+                                                      "header":  [
+
+                                                                 ],
+                                                      "method":  "DELETE"
+                                                  },
+                                      "name":  "Supprimer un client",
+                                      "event":  [
+                                                    {
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027Code HTTP 204\u0027, function () { pm.response.to.have.status(204); });",
+                                                                                    "pm.execution.setNextRequest(\u0027Supprimer une agence\u0027);"
+                                                                                ],
+                                                                       "type":  "text/javascript"
+                                                                   },
+                                                        "listen":  "test"
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 }
+             ]
+}
